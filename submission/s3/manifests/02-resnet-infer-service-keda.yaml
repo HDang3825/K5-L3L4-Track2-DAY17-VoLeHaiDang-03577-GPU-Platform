@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: resnet18-infer
+  namespace: logix-prod-infer
+spec:
+  selector:
+    app: resnet18-infer
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: resnet18-infer-queue-scaler
+  namespace: logix-prod-infer
+spec:
+  scaleTargetRef:
+    name: resnet18-infer
+  minReplicaCount: 1
+  maxReplicaCount: 3
+  pollingInterval: 5
+  cooldownPeriod: 60
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-operated.monitoring.svc:9090
+        metricName: logix_infer_queue_depth
+        query: sum(logix_infer_queue_waiting_tasks)
+        threshold: "120"

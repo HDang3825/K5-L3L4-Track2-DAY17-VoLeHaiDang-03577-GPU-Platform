@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resnet18-infer
+  namespace: logix-prod-infer
+  labels:
+    app: resnet18-infer
+    tier: gpu-infer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: resnet18-infer
+  template:
+    metadata:
+      labels:
+        app: resnet18-infer
+        tier: gpu-infer
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: resnet18-fp16
+          image: ghcr.io/logix-vn/parcel-resnet18-fp16:v1.2.0
+          ports:
+            - containerPort: 8000
+              name: http
+          env:
+            - name: PRECISION
+              value: "fp16"
+            - name: MEMORY_FORMAT
+              value: "channels_last"
+            - name: MAX_BATCH_SIZE
+              value: "64"
+            - name: MAX_BATCH_WAIT_MS
+              value: "10"
+          resources:
+            requests:
+              cpu: "2"
+              memory: "4Gi"
+              nvidia.com/gpu: 1
+            limits:
+              cpu: "4"
+              memory: "8Gi"
+              nvidia.com/gpu: 1
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 3
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 10

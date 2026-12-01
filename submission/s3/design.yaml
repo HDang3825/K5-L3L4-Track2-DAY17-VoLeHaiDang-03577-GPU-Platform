@@ -1,0 +1,67 @@
+# Section 3 · machine-readable half of your design. The checker recomputes every number here.
+app:
+  name: "LogiX-VN Parcel Vision Classifier (100x Scale)"
+  one_line: "Phân loại ảnh kiện hàng theo thời gian thực cho 100 trạm phân loại LogiX-VN trên toàn quốc."
+load:
+  peak_rps: 2000
+  peak_to_avg: 4.0
+  slo_p95_ms: 120
+  assumption_why: "1x tương ứng 1 trạm phân loại với 1 băng chuyền ~20 kiện/s giờ cao điểm; 100x tương ứng 100 trạm toàn quốc đồng loạt cao điểm 18:00-21:00 đạt 2000 req/s, trung bình ngày 500 req/s (43.2M kiện/ngày), băng chuyền 1.5 m/s đòi hỏi SLO p95 <= 120 ms trước cổng gạt."
+tiers:
+  - name: "gateway-ingest"
+    kind: "Deployment"
+    bound: "io"
+    load_share: 1.0
+    per_replica_rps: 800
+    target_util: 0.7
+    replicas_peak: 4
+    replicas_min: 2
+    latency_s: 0.015
+    in_flight: 30.0
+    cold_start_s: 2.0
+    scale_signal: "concurrency"
+    gpu: {type: none, per_replica: 0, sharing: none}
+  - name: "cpu-preprocess-router"
+    kind: "Deployment"
+    bound: "cpu"
+    load_share: 1.0
+    per_replica_rps: 500
+    target_util: 0.75
+    replicas_peak: 6
+    replicas_min: 2
+    latency_s: 0.012
+    in_flight: 24.0
+    cold_start_s: 4.0
+    scale_signal: "queue_depth"
+    gpu: {type: none, per_replica: 0, sharing: none}
+  - name: "resnet18-infer"
+    kind: "Deployment"
+    bound: "gpu"
+    load_share: 1.0
+    per_replica_rps: 1200
+    target_util: 0.7
+    replicas_peak: 3
+    replicas_min: 1
+    latency_s: 0.025
+    in_flight: 50.0
+    cold_start_s: 0.4439
+    scale_signal: "queue_depth"
+    gpu: {type: Tesla-T4, per_replica: 1, sharing: dedicated}
+evidence:
+  from_s1: {X_gpu_img_s: 15567.16, T_cold_s: 0.4439}
+  from_s2: {queue_policy_p95_wait_s: 2.0, cpu_policy_p95_wait_s: 192.0}
+cost:
+  gpu_hour_usd: 0.35
+  gpu_hours_per_day_min: 24.0
+  gpu_hours_per_day_peak: 32.0
+  usd_per_1k_requests: 0.00026
+failure_modes:
+  - what: "Skew shard theo mã kho (VD trạm HCM chiếm ~45% lưu lượng giờ cao điểm) làm 1 pod preprocess/queue quá tải trong khi các pod khác rảnh."
+    detect: "Metric queue_depth_per_shard lệch > 1.25x (từ bài học S2 shard imbalance) hoặc p95 latency của riêng một partition vượt 80 ms."
+    respond: "Hash nhất quán theo parcel_id đầy đủ (depot-route-sequence) thay vì depot; tách hàng đợi dùng chung cho worker stateless."
+  - what: "Dynamic batcher chờ gom đủ batch=128 khi lưu lượng thấp/vừa khiến p95 latency vượt SLO 120 ms."
+    detect: "Alert batch_wait_ms_p95 > 15 ms hoặc end_to_end_p95_ms > 90 ms trên Prometheus."
+    respond: "Áp dụng max_batch_wait_ms=10 ms và giảm kích thước batch động xuống 32-64 khi RPS/replica < 600 img/s."
+  - what: "Pod GPU mới được KEDA scale out báo Ready trước khi load xong weight ResNet-18 FP16 hoặc trước khi warmup CUDA kernel, gây lỗi 503/timeout hàng loạt."
+    detect: "Tỷ lệ 5xx hoặc infer_timeout_rate > 0.5% ngay sau sự kiện scale-out, hoặc cold_start_duration_s tăng bất thường."
+    respond: "Cấu hình readinessProbe HTTP /readyz chỉ trả 200 OK sau khi model load FP16 + chạy 1 batch warmup xong; giữ replicas_min=1 và pre-pull container image trên node."
