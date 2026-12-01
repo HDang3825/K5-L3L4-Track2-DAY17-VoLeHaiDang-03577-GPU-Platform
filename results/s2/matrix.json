@@ -1,0 +1,35 @@
+{
+  "n": 8,
+  "seconds": {
+    "w1/sequential": 2.1946711999999025,
+    "w1/threads": 2.1028583999996044,
+    "w1/processes": 1.231868800000484,
+    "w1/async": 2.1616188999996666,
+    "w2/sequential": 1.6732538000005661,
+    "w2/threads": 0.3473767000004955,
+    "w2/processes": 0.8779537000000346,
+    "w2/async": 1.6006686999999147,
+    "w3/sequential": 7.403038800000104,
+    "w3/threads": 0.8177011000007042,
+    "w3/processes": 1.2732727000002342,
+    "w3/async": 0.9235670999996728
+  },
+  "time": 1796132816.0212808,
+  "fingerprint": {
+    "python": "3.11.4",
+    "os": "Windows 10",
+    "machine": "AMD64",
+    "cpu_count": 8,
+    "node_hash": "967943ed50c0",
+    "time": 1796132816.0393753,
+    "nvidia_smi": {
+      "name": "NVIDIA GeForce MX350",
+      "driver": "581.32",
+      "memory": "2048 MiB",
+      "uuid_hash": "67ba400ed74b"
+    },
+    "torch": null
+  },
+  "predictions_sha": "998f485f6213617e",
+  "predictions_mtime": 1796132635.057451
+}

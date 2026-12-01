@@ -1,0 +1,26 @@
+{
+  "w": "w1",
+  "mode": "processes",
+  "seconds": {
+    "1": 2.4190324000001056,
+    "2": 1.7703232999992906,
+    "4": 1.5071109000000433,
+    "8": 1.508731699999771
+  },
+  "time": 1796132844.2303166,
+  "fingerprint": {
+    "python": "3.11.4",
+    "os": "Windows 10",
+    "machine": "AMD64",
+    "cpu_count": 8,
+    "node_hash": "967943ed50c0",
+    "time": 1796132844.2683945,
+    "nvidia_smi": {
+      "name": "NVIDIA GeForce MX350",
+      "driver": "581.32",
+      "memory": "2048 MiB",
+      "uuid_hash": "67ba400ed74b"
+    },
+    "torch": null
+  }
+}

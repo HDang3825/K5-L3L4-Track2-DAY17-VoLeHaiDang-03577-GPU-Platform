@@ -1,0 +1,110 @@
+{
+  "time": 1796132853.4172919,
+  "matrix": {
+    "n": 8,
+    "seconds": {
+      "w1/sequential": 2.1946711999999025,
+      "w1/threads": 2.1028583999996044,
+      "w1/processes": 1.231868800000484,
+      "w1/async": 2.1616188999996666,
+      "w2/sequential": 1.6732538000005661,
+      "w2/threads": 0.3473767000004955,
+      "w2/processes": 0.8779537000000346,
+      "w2/async": 1.6006686999999147,
+      "w3/sequential": 7.403038800000104,
+      "w3/threads": 0.8177011000007042,
+      "w3/processes": 1.2732727000002342,
+      "w3/async": 0.9235670999996728
+    },
+    "time": 1796132816.0212808,
+    "fingerprint": {
+      "python": "3.11.4",
+      "os": "Windows 10",
+      "machine": "AMD64",
+      "cpu_count": 8,
+      "node_hash": "967943ed50c0",
+      "time": 1796132816.0393753,
+      "nvidia_smi": {
+        "name": "NVIDIA GeForce MX350",
+        "driver": "581.32",
+        "memory": "2048 MiB",
+        "uuid_hash": "67ba400ed74b"
+      },
+      "torch": null
+    },
+    "predictions_sha": "998f485f6213617e",
+    "predictions_mtime": 1796132635.057451
+  },
+  "scale_w1_processes": {
+    "w": "w1",
+    "mode": "processes",
+    "seconds": {
+      "1": 2.4190324000001056,
+      "2": 1.7703232999992906,
+      "4": 1.5071109000000433,
+      "8": 1.508731699999771
+    },
+    "time": 1796132844.2303166,
+    "fingerprint": {
+      "python": "3.11.4",
+      "os": "Windows 10",
+      "machine": "AMD64",
+      "cpu_count": 8,
+      "node_hash": "967943ed50c0",
+      "time": 1796132844.2683945,
+      "nvidia_smi": {
+        "name": "NVIDIA GeForce MX350",
+        "driver": "581.32",
+        "memory": "2048 MiB",
+        "uuid_hash": "67ba400ed74b"
+      },
+      "torch": null
+    }
+  },
+  "shard": {
+    "n": 4,
+    "total": 6000,
+    "processed_once": 6000,
+    "duplicates": 0,
+    "missing": 0,
+    "per_worker": {
+      "0": 1525,
+      "1": 1447,
+      "2": 1481,
+      "3": 1547
+    },
+    "per_worker_s": {
+      "0": 1.3026079000001118,
+      "1": 1.24198830000023,
+      "2": 1.253971900000579,
+      "3": 1.2487265999998272
+    },
+    "wall_s": 2.3817198999995526,
+    "imbalance": 1.0313333333333334,
+    "time": 1796132766.0322275
+  },
+  "autoscale_cpu_sim": {
+    "seed": 1645,
+    "cold_s": 0.4439354619998994,
+    "p95_wait_s": 192,
+    "slo_violation_rate": 0.9573590096286108,
+    "worker_seconds": 275.0,
+    "late_task_seconds": 205982.0,
+    "cost": 41471.4,
+    "scale_changes": 0,
+    "served": 2181,
+    "time": 1796132768.7907324
+  },
+  "autoscale_queue_sim": {
+    "seed": 1645,
+    "cold_s": 0.4439354619998994,
+    "p95_wait_s": 2,
+    "slo_violation_rate": 0.004585052728106373,
+    "worker_seconds": 515.0,
+    "late_task_seconds": 10.0,
+    "cost": 517.0,
+    "scale_changes": 9,
+    "served": 2181,
+    "time": 1796132771.6118307
+  }
+}
