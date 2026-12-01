@@ -4,8 +4,8 @@
 
 ## 1. Thông tin học viên
 
-- Họ và tên:
-- MSSV:
+- Họ và tên: Võ Lê Hải Đăng
+- MSSV: 2A202603577
 - Lớp:
 - Email:
 - Link repo bài nộp:

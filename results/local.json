@@ -1,0 +1,19 @@
+{
+  "python": "3.11.4",
+  "os": "Windows 10",
+  "machine": "AMD64",
+  "cpu_count": 8,
+  "node_hash": "967943ed50c0",
+  "time": 1796128162.3541787,
+  "nvidia_smi": {
+    "name": "NVIDIA GeForce MX350",
+    "driver": "581.32",
+    "memory": "2048 MiB",
+    "uuid_hash": "67ba400ed74b"
+  },
+  "torch": null,
+  "spawn_ok": true,
+  "io_ok": true,
+  "py_ok": true,
+  "suggested_n_workers": 8
+}
